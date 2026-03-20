@@ -1,0 +1,117 @@
+# 区块链安全审计工具配置
+
+# RPC 节点配置
+rpc:
+  ethereum:
+    mainnet: "https://eth-mainnet.g.alchemy.com/v2/YOUR_API_KEY"
+    goerli: "https://eth-goerli.g.alchemy.com/v2/YOUR_API_KEY"
+    sepolia: "https://eth-sepolia.g.alchemy.com/v2/YOUR_API_KEY"
+  bsc:
+    mainnet: "https://bsc-dataseed.binance.org/"
+    testnet: "https://data-seed-prebsc-1-s1.binance.org:8545/"
+  polygon:
+    mainnet: "https://polygon-rpc.com/"
+    mumbai: "https://rpc-mumbai.maticvigil.com/"
+  arbitrum:
+    mainnet: "https://arb1.arbitrum.io/rpc"
+    goerli: "https://goerli-rollup.arbitrum.io/rpc"
+
+# API 密钥配置
+api_keys:
+  etherscan:
+    ethereum: "YOUR_ETHERSCAN_API_KEY"
+  blocksec:
+    api_id: "YOUR_BLOCKSEC_API_ID"
+    api_key: "YOUR_BLOCKSEC_API_KEY"
+  openai:
+    api_key: "YOUR_OPENAI_API_KEY"
+    model: "gpt-4"
+
+# 安全分析配置
+security:
+  # 访问控制检测
+  access_control:
+    enabled: true
+    check_owner: true
+    check_role: true
+    check_timelock: true
+    
+  # 字节码验证
+  bytecode_verify:
+    enabled: true
+    check_proxy: true
+    check_similar: true
+    similarity_threshold: 0.85
+    
+  # 合约相似性
+  contract_similarity:
+    enabled: true
+    check_clone: true
+    check_vulnerable: true
+    vulnerable_contracts:
+      - "0x0000000000000000000000000000000000000000"  # 示例地址
+    
+  # 部署时间
+  deploy_time:
+    enabled: true
+    suspicious_hours: [0, 1, 2, 3, 4, 5]  # UTC 时间，这些时间部署被认为可疑
+    check_block_interval: true
+    
+  # 交易信息
+  tx_info:
+    enabled: true
+    check_large_tx: true
+    large_tx_threshold: "1000000000000000000"  # 1 ETH in wei
+    check_suspicious_pattern: true
+    
+  # 权限提升检测
+  privilege_escalation:
+    enabled: true
+    check_selfdestruct: true
+    check_delegatecall: true
+    check_public_functions: true
+    
+  # 代币授权分析
+  token_approval:
+    enabled: true
+    check_unlimited_approval: true
+    check_approval_race: true
+    
+  # 合约升级安全
+  upgrade_analyzer:
+    enabled: true
+    check_proxy_pattern: true
+    check_storage_collision: true
+    check_initialization: true
+
+# 日志配置
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "./logs/audit.log"
+  max_size: 10485760  # 10MB
+  backup_count: 5
+
+# 缓存配置
+cache:
+  enabled: true
+  ttl: 3600  # 缓存时间（秒）
+  max_size: 1000  # 最大缓存条目数
+  backend: "memory"  # memory, redis
+  redis:
+    host: "localhost"
+    port: 6379
+    db: 0
+    password: ""
+
+# 异步配置
+async:
+  enabled: false
+  max_workers: 10
+  timeout: 30  # 请求超时（秒）
+
+# 网络配置
+network:
+  timeout: 30
+  retry_count: 3
+  retry_delay: 1

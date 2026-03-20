@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "all-tools-on-blockchain"
+version = "0.1.0"
+description = "All-in-one toolset for blockchain."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.8"
+authors = [
+    {name = "th35tr0n9", email = "shawn@hxzy.me"},
+]
+urls = {Homepage = "https://shawnxu.me"}
+dependencies = [
+    "requests",
+    "prettytable",
+    "web3>=6.0.0",
+]
+
+[project.scripts]
+cread     = "all_tools_on_blockchain:read_contract"
+acl       = "all_tools_on_blockchain:query_access_control"
+solsim    = "all_tools_on_blockchain:query_similarity"
+deploytime = "all_tools_on_blockchain:query_deploy"
+bcverify  = "all_tools_on_blockchain:query_bytecode_verify"
+txinfo    = "all_tools_on_blockchain:query_tx_info_cli"
+privcheck = "all_tools_on_blockchain:query_privilege_escalation"
+approval  = "all_tools_on_blockchain:query_token_approval"
+upgcheck  = "all_tools_on_blockchain:query_upgrade_analyzer"
+
+[tool.setuptools]
+packages = ["all_tools_on_blockchain", "all_tools_on_blockchain.config"]
